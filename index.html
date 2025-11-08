@@ -1,0 +1,2619 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxH08_vQhw7nqJCy3igwm70zXI2Mwau8CvcIeXdZMF2dFm9bPfgWtP6En4GQZGKte7c/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_BIO_0012 = [
+    {
+        question: "A significant anatomical adaptation for successful human spermatogenesis is the external placement of the testes. This arrangement primarily facilitates:",
+        options: [
+            "Maintaining a temperature marginally below the internal core.",
+            "Enhanced protection from blunt force trauma.",
+            "Direct access for male accessory duct integration.",
+            "Facilitating rapid testicular vascularization."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that the optimal temperature for sperm development is about 35°C, which is slightly less than core body temperature, necessitating the external location of the testes in the scrotum."
+    },
+    {
+        question: "A patient exhibits normal FSH levels but decreased sperm production and low testosterone. This clinical presentation most strongly suggests a primary defect in the functionality of which cellular component?",
+        options: [
+            "Sertoli cells' support mechanisms.",
+            "Leydig cells' secretory capacity.",
+            "Seminiferous tubule integrity.",
+            "Hypothalamic GnRH production."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that Leydig cells produce testosterone, which is essential for the growth and development of germinal epithelium into sperms, and LH stimulates Leydig cells. Normal FSH suggests Sertoli cells are responsive, but low testosterone and sperm point to Leydig cell dysfunction. The issue is with the Leydig cells' capacity to produce testosterone."
+    },
+    {
+        question: "In a scenario where spermatozoa are collected directly from the vasa efferentia and used for in vitro fertilization, one potential limitation compared to naturally ejaculated sperm would be their reduced:",
+        options: [
+            "Chromosomal integrity.",
+            "Acrosomal enzyme activity.",
+            "Capacity for independent motility.",
+            "Mitochondrial energy reserves."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that the epididymis is responsible for nourishing sperms and enabling them to swim (motility). Bypassing this stage would result in sperms with reduced capacity for independent motility."
+    },
+    {
+        question: "The seminal vesicles and prostate gland contribute unique substances to semen. A fundamental shared purpose of fructose from seminal vesicles and citrate from the prostate is their role as:",
+        options: [
+            "Factors influencing sperm coagulation.",
+            "Modulators of cervical mucus viscosity.",
+            "Buffering agents against vaginal acidity.",
+            "Substrates for metabolic energy generation."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that seminal vesicles produce fructose (energy for sperm) and the prostate gland secretes citrate (nutrient). Both are carbohydrates that serve as metabolic energy substrates for sperm."
+    },
+    {
+        question: "The morphological transformation of a spermatid into a functional spermatozoon, known as spermiogenesis, primarily involves processes that directly enhance its:",
+        options: [
+            "Propulsive efficiency.",
+            "Genetic recombination potential.",
+            "Capacity for hormonal secretion.",
+            "Resistance to osmotic shock."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that spermiogenesis involves forming a tail for motility and shedding excess cytoplasm, which together contribute to the sperm's ability to move, thus enhancing its propulsive efficiency."
+    },
+    {
+        question: "The acrosome of a mature spermatozoon is critically positioned to facilitate:",
+        options: [
+            "Nuclear fusion with the oocyte.",
+            "Enzymatic degradation of oocyte coverings.",
+            "ATP production for flagellar movement.",
+            "Recognition of species-specific egg proteins."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that the acrosome contains the hyaluronidase enzyme for egg penetration, meaning it facilitates enzymatic degradation of oocyte coverings."
+    },
+    {
+        question: "The presence of prostaglandins within seminal fluid contributes directly to enhancing fertility by:",
+        options: [
+            "Providing a direct energy source for sperm.",
+            "Neutralizing the acidic environment of the vagina.",
+            "Modulating female reproductive tract dynamics.",
+            "Protecting sperm from immunological attack."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that prostaglandins in semen decrease cervical mucus viscosity and stimulate uterine peristalsis, both of which are actions that modulate female reproductive tract dynamics to aid sperm movement."
+    },
+    {
+        question: "If an individual experiences an abnormally high rate of spermatogenesis, leading to elevated sperm counts, the body's homeostatic response would likely involve an increased secretion of inhibin, leading to a downstream reduction in:",
+        options: [
+            "Leydig cell testosterone synthesis.",
+            "Seminal vesicle fructose production.",
+            "Spermatogonia mitotic divisions.",
+            "Anterior pituitary FSH release."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that high sperm count increases inhibin release, which inhibits FSH and GnRH. Therefore, increased inhibin would lead to a reduction in anterior pituitary FSH release."
+    },
+    {
+        question: "A distinctive characteristic of human oogenesis, when compared to spermatogenesis, is that the initial formation of primary oocytes is:",
+        options: [
+            "Completed prior to the individual's birth.",
+            "Continuously sustained throughout reproductive life.",
+            "Directly stimulated by pituitary LH.",
+            "Synchronized with the onset of puberty."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that egg production in females (oogenesis) begins before birth, with oogonia producing primary oocytes in the fetal stage."
+    },
+    {
+        question: "The crucial event that signals the secondary oocyte to complete its meiotic division, ultimately forming a mature ovum, is the:",
+        options: [
+            "Surge in luteinizing hormone at mid-cycle.",
+            "Successful penetration by a spermatozoon.",
+            "Degeneration of the surrounding cumulus cells.",
+            "Implantation of a developing blastocyst."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that the secondary oocyte's second meiotic division proceeds to metaphase II but halts until fertilization by a sperm. Upon fertilization, it completes meiosis II."
+    },
+    {
+        question: "Effective transport of the ovulated oocyte from the ovarian surface to the uterus fundamentally relies on the coordinated action of the fallopian tube's:",
+        options: [
+            "Glandular secretions and chemosensory receptors.",
+            "Endothelial lining and blood flow dynamics.",
+            "Ciliated epithelium and muscular contractions.",
+            "Lymphatic drainage and nerve impulses."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that the fallopian tubes contain smooth muscle, ciliated cells for oocyte movement via peristalsis (muscular contractions) and ciliary beating."
+    },
+    {
+        question: "Following successful fertilization, the immediate provision of essential nourishment to the developing embryo prior to and during implantation is a primary function of the uterine:",
+        options: [
+            "Perimetrial protective barrier.",
+            "Myometrial contractile cells.",
+            "Cervical glandular secretions.",
+            "Endometrial secretory glands."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that the endometrium is the inner spongy lining where the embryo implants and develops, and in the secretory phase, uterine glands secrete nutritious glycogen to sustain an embryo until implantation."
+    },
+    {
+        question: "The initiation of the menstrual flow is directly preceded by a precipitous decline in the levels of which ovarian hormone, leading to the functional layer's demise?",
+        options: [
+            "Progesterone.",
+            "Estrogen.",
+            "Luteinizing Hormone.",
+            "Follicle-Stimulating Hormone."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that if fertilization does not occur, the corpus luteum degenerates, and progesterone levels fall, depriving the endometrium of hormonal support, leading to the death of endometrial cells and the onset of menstruation."
+    },
+    {
+        question: "The profound surge in luteinizing hormone (LH) that precipitates ovulation is primarily a consequence of the preceding rise in:",
+        options: [
+            "Corpus luteum progesterone.",
+            "Ovarian follicle estrogen.",
+            "Anterior pituitary FSH.",
+            "Hypothalamic GnRH sensitivity."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that rising estrogen levels (from developing follicles) cause the basal layer of the endometrium to regenerate, and ovulation is triggered by a sudden surge of LH. This implies that the rising estrogen from the maturing follicle is the precursor to the LH surge."
+    },
+    {
+        question: "If a drug were administered that prevented the degeneration of the corpus luteum in the absence of fertilization, the most immediate physiological consequence observed would be the suppression of:",
+        options: [
+            "Ovarian follicle maturation.",
+            "Myometrial contractile activity.",
+            "Menstrual phase onset.",
+            "Cervical mucus thinning."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that if fertilization does not occur, the corpus luteum degenerates, progesterone levels fall, leading to menstruation. Preventing its degeneration would keep progesterone levels high, thus preventing the fall in progesterone that triggers menstruation, thereby suppressing the menstrual phase onset."
+    },
+    {
+        question: "The bacterium *Neisseria gonorrhoeae* predominantly targets which specific tissue type for initial infection within the reproductive and urinary tracts?",
+        options: [
+            "Striated muscle tissue.",
+            "Connective tissue matrices.",
+            "Bone marrow derivatives.",
+            "Mucosal epithelial linings."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that *Neisseria gonorrhoeae* infects the mucosae of reproductive and urinary tracts. Mucosae are typically lined by epithelial tissue."
+    },
+    {
+        question: "The characteristic lesion defining the primary stage of syphilis, which often resolves spontaneously without treatment, is best described as a:",
+        options: [
+            "Painless ulceration.",
+            "Vesicular epidermal eruption.",
+            "Papular dermal inflammation.",
+            "Purulent exudative abscess."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that in the early stage of syphilis, painless sores or chancres appear on the body, which heal in 3-8 weeks."
+    },
+    {
+        question: "The profound immunological collapse characteristic of AIDS is fundamentally initiated by the Human Immunodeficiency Virus's preferential replication within and subsequent destruction of:",
+        options: [
+            "B lymphocytes.",
+            "Helper T cells.",
+            "Cytotoxic T cells.",
+            "Macrophages."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that HIV replicates inside T4 lymphocytes (helper cells), leading to their destruction and a breakdown of the immune system."
+    },
+    {
+        question: "A key distinction between an individual being infected with HIV and being diagnosed with AIDS lies in the:",
+        options: [
+            "Viral load presence in the bloodstream.",
+            "Route of initial viral transmission.",
+            "Extent of immune system compromise.",
+            "Specific genotype of the infecting virus."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that infection with HIV does not automatically mean AIDS; AIDS is the final stage of HIV infection, implying a severe damage to the immune system, hence the extent of immune system compromise."
+    },
+    {
+        question: "Considering the average structure of a single human testis, the maximum possible number of distinct compartments directly involved in initiating spermatogenesis is approximately:",
+        options: [
+            "1000.",
+            "600.",
+            "750.",
+            "1200."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that each testis contains 250 to 300 lobules, and each lobule houses one to four seminiferous tubules (where spermatogenesis occurs). Thus, 300 lobules * 4 tubules/lobule = 1200 maximum seminiferous tubules."
+    },
+    {
+        question: "The initial pre-ejaculatory secretion from the male Cowper's glands primarily serves to optimize the urethral environment by:",
+        options: [
+            "Mitigating acidic residues.",
+            "Enhancing sperm capacitation.",
+            "Providing nutrient precursors.",
+            "Lubricating the penile shaft."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that Cowper's Glands secrete an alkaline fluid that neutralizes the acidity of urine in the urethra, thus mitigating acidic residues."
+    },
+    {
+        question: "The perpetual availability of spermatogonia for ongoing sperm production throughout a male's fertile life is primarily maintained by the mitotic division of:",
+        options: [
+            "Primary spermatocytes.",
+            "Type A spermatogonia.",
+            "Sertoli cells.",
+            "Secondary spermatocytes."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that spermatogonia divide by mitosis into Type A cells which maintain the germ line."
+    },
+    {
+        question: "The highly specialized structural adaptation within the midpiece of a spermatozoon is directly responsible for powering its flagellar movement through the abundant provision of:",
+        options: [
+            "Genetic material.",
+            "Acrosomal enzymes.",
+            "Adenosine triphosphate.",
+            "Structural proteins."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that the midpiece is packed with mitochondria for energy. Mitochondria are responsible for producing Adenosine Triphosphate (ATP), which powers cellular processes like flagellar movement."
+    },
+    {
+        question: "A significant decrease in the levels of Follicle-Stimulating Hormone (FSH) would primarily compromise which specific aspect of male reproductive physiology?",
+        options: [
+            "Leydig cell testosterone secretion.",
+            "Epididymal sperm storage capacity.",
+            "Seminal vesicle fluid production.",
+            "Sertoli cell support for spermatid maturation."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that FSH stimulates Sertoli cells to support and complete sperm development from spermatids."
+    },
+    {
+        question: "The precise anatomical positioning and stability of the female gonads within the pelvic cavity are crucially maintained by their attachment via:",
+        options: [
+            "Connective tissue bands.",
+            "Smooth muscle fascicles.",
+            "Vascularized fatty pads.",
+            "Skeletal muscle insertions."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that ovaries are held in place by ligaments (mesovarium, suspensory ligaments). Ligaments are bands of connective tissue."
+    },
+    {
+        question: "The maturation of an ovarian follicle from its primordial state to a Graafian follicle primarily involves the growth and differentiation of the surrounding follicular cells, while the primary oocyte within it remains arrested in:",
+        options: [
+            "Metaphase II.",
+            "Prophase I.",
+            "Anaphase II.",
+            "Telophase I."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that primary oocytes are enclosed by follicle cells, forming primordial follicles, and remain at prophase of meiosis I throughout childhood, and FSH stimulates primordial follicles to mature into Graafian follicles, within which the primary oocyte develops."
+    },
+    {
+        question: "Beyond the mechanical transport facilitated by ciliated cells, the fallopian tube environment supports gamete viability and interaction through the secretory activity of its non-ciliated cells, which primarily provides:",
+        options: [
+            "Immune surveillance.",
+            "Hormonal signaling.",
+            "Nutritional sustenance.",
+            "Structural reinforcement."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that non-ciliated cells secrete fluid to nourish the oocyte and sperm, thus providing nutritional sustenance."
+    },
+    {
+        question: "The uterine layer that undergoes the most profound and cyclical changes in thickness and glandular activity in response to ovarian hormones is the:",
+        options: [
+            "Perimetrium.",
+            "Myometrium.",
+            "Serosa.",
+            "Endometrium."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that the endometrium is the inner spongy lining where the embryo implants and develops, and it is shed during menstruation and regenerates during the proliferative phase, showing profound cyclical changes."
+    },
+    {
+        question: "Under typical conditions during the non-fertile phases of the menstrual cycle, the cervical mucus plug serves a critical physiological role by primarily acting as a:",
+        options: [
+            "Barrier against ascending pathogens.",
+            "Medium for sperm capacitation.",
+            "Regulator of uterine contractions.",
+            "Source of estrogenic compounds."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that the cervix is typically blocked by a plug of mucus. This plug acts as a physical barrier, preventing the entry of microorganisms into the uterus from the vagina."
+    },
+    {
+        question: "The definitive biological marker signifying the conclusion of a female's natural reproductive capacity is the:",
+        options: [
+            "Decline in ovarian estrogen production.",
+            "Irreversible cessation of menstrual cycles.",
+            "Complete depletion of primary oocyte reserves.",
+            "Increase in anterior pituitary gonadotropin release."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that menopause is the cessation of cyclic menstruation, indicating the end of a female's normal reproductive life."
+    },
+    {
+        question: "The most common and effective pharmacological approach for treating uncomplicated gonorrhea involves the administration of:",
+        options: [
+            "Antiviral agents.",
+            "Antifungal medications.",
+            "Antibiotic therapies.",
+            "Immunomodulatory drugs."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that gonorrhea is treated with antibiotics."
+    },
+    {
+        question: "The bacterial pathogen responsible for syphilis is characterized by its distinct helical or spiral morphology, classifying it as a:",
+        options: [
+            "Coccus.",
+            "Bacillus.",
+            "Vibrio.",
+            "Spirochaete."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that the causative agent of syphilis is *Treponema pallidum*, a spirochaete bacterium."
+    },
+    {
+        question: "Beyond sexual contact, a prevalent mode of HIV transmission, particularly among certain risk groups, involves the direct exchange of infected bodily fluids through:",
+        options: [
+            "Contaminated intravenous equipment.",
+            "Airborne droplet nuclei.",
+            "Fecal-oral routes.",
+            "Casual skin-to-skin contact."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that HIV is also transmitted through intravenous drug use with unsterilized needles and syringes, which falls under contaminated intravenous equipment."
+    },
+    {
+        question: "Antiretroviral therapy (ART) revolutionized the management of HIV infection primarily by focusing on:",
+        options: [
+            "Boosting the overall immune response nonspecifically.",
+            "Inhibiting viral replication and progression within the host.",
+            "Directly eliminating latent viral reservoirs in cells.",
+            "Preventing the initial cellular binding of the virus."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that Antiretroviral therapy (ART) is used for HIV/AIDS, which is a disorder that damages the human immune system due to HIV replication. ART by its name 'antiretroviral' implies inhibiting the retrovirus's ability to replicate."
+    },
+    {
+        question: "The human reproductive pattern, characterized by internal embryo protection and extended post-birth care, fundamentally contributes to the species' success by optimizing:",
+        options: [
+            "The genetic mutation rate.",
+            "The frequency of multiple births.",
+            "Offspring survival and development.",
+            "The duration of gestation."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that humans exhibit an efficient reproductive pattern characterized by internal embryo protection and post-birth care, which inherently aims at maximizing offspring survival and development."
+    },
+    {
+        question: "The distinct compartmentalization within each testis, forming lobules, serves to organize the numerous sites of active spermatogenesis, with each such site being referred to as a:",
+        options: [
+            "Rete testis.",
+            "Epididymis segment.",
+            "Vasa efferens.",
+            "Seminiferous tubule."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that each testis contains 250 to 300 lobules, and each lobule houses one to four tightly coiled seminiferous tubules, where spermatogenesis (sperm formation) occurs."
+    },
+    {
+        question: "The remarkably coiled and extended length of the epididymis is a structural adaptation primarily supporting its role in:",
+        options: [
+            "Facilitating prolonged sperm maturation and storage.",
+            "Maximizing surface area for hormone synthesis.",
+            "Increasing pressure for rapid sperm ejection.",
+            "Providing mechanical protection for the testes."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that the epididymis is a highly coiled duct (approximately 6 meters or 20 feet uncoiled) and its functions include transport and temporary storage of sperms, nourishing them, and enabling them to swim. This extensive length contributes to prolonged storage and maturation."
+    },
+    {
+        question: "The anatomical structure that serves as the terminal conduit for the expulsion of both seminal fluid and urine in males is the:",
+        options: [
+            "Vas deferens.",
+            "Urethra.",
+            "Ejaculatory duct.",
+            "Ureter."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that the urethra is the terminal portion of the male duct system, opening to the outside, and it conveys both urine and semen."
+    },
+    {
+        question: "An enlargement of the prostate gland in older males could clinically manifest with symptoms directly related to the compromise of the:",
+        options: [
+            "Sperm storage capacity in the epididymis.",
+            "Hormonal feedback on pituitary FSH release.",
+            "Urinary flow pathway.",
+            "Testicular thermoregulation."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that the prostate gland encircles the urethra. An enlargement would physically constrict the urethra, thereby impeding the urinary flow pathway."
+    },
+    {
+        question: "A stark contrast between the initiation of gametogenesis in human males versus females is that male sperm formation commences post-puberty, while female egg production fundamentally begins:",
+        options: [
+            "At the onset of sexual maturity.",
+            "During the fertile reproductive years.",
+            "Following hormonal surges in adulthood.",
+            "Within the fetal developmental stage."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that spermatogenesis begins around age 14, whereas oogenesis (egg production) in females begins before birth, specifically in the fetal stage."
+    },
+    {
+        question: "The direct precursor cell population in the fetal ovary that undergoes mitotic proliferation to establish the initial pool of female germ cells arrested in meiosis I is the:",
+        options: [
+            "Oogonia.",
+            "Secondary oocytes.",
+            "Polar bodies.",
+            "Granulosa cells."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that Oogonia (present in the fetal stage) undergo mitosis to produce primary oocytes."
+    },
+    {
+        question: "Following the successful expulsion of the oocyte during ovulation, the remnants of the ruptured ovarian follicle undergo a significant transformation into a temporary endocrine structure known as the:",
+        options: [
+            "Primordial follicle.",
+            "Corpus luteum.",
+            "Graafian follicle.",
+            "Corpus albicans."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that after ovulation, the ruptured follicle transforms into a glandular structure called the corpus luteum."
+    },
+    {
+        question: "The highly specialized anatomical location within the female reproductive tract where the fusion of male and female gametes most commonly takes place is the:",
+        options: [
+            "Uterine cavity.",
+            "Ovarian cortex.",
+            "Fallopian tube.",
+            "Cervical canal."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that fallopian tubes are the primary site of fertilization."
+    },
+    {
+        question: "The uterus plays a multifaceted role in reproduction, but its most critical function after conception involves creating and maintaining an environment for:",
+        options: [
+            "Oocyte maturation and release.",
+            "Sperm capacitation and transport.",
+            "Hormonal feedback regulation.",
+            "Embryonic implantation and gestation."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that the uterus functions to receive, retain, and nourish a fertilized ovum, which directly relates to embryonic implantation and gestation."
+    },
+    {
+        question: "Functionally, the vagina's designation as the \"birth canal\" directly highlights its role as the primary anatomical structure facilitating the:",
+        options: [
+            "Expulsion of the fetus during childbirth.",
+            "Production of lubricating secretions.",
+            "Site of initial sperm deposition.",
+            "Regulation of uterine pH."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that the vagina is often called the birth canal, indicating its role in facilitating the expulsion of the fetus during childbirth."
+    },
+    {
+        question: "The formation of polar bodies during oogenesis represents a strategic biological mechanism primarily aimed at ensuring that the ovum retains the maximum possible share of:",
+        options: [
+            "Cellular structural integrity.",
+            "Cytoplasmic resources.",
+            "Genetic diversity.",
+            "Immunological protection."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that polar bodies are small, non-functional cells that eventually degenerate. This unequal cytokinesis ensures that the developing ovum receives most of the cytoplasm and nutrients needed for embryonic development."
+    },
+    {
+        question: "During the early days of the menstrual cycle, characterized by endometrial shedding, the anterior pituitary gland initiates the development of a new cohort of ovarian follicles through a progressive increase in the secretion of:",
+        options: [
+            "Luteinizing Hormone.",
+            "Progesterone.",
+            "Follicle-Stimulating Hormone.",
+            "Estrogen."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that during the menstrual phase, FSH levels begin to rise, which is known to stimulate primordial follicles to mature."
+    },
+    {
+        question: "The secretory phase of the menstrual cycle is uniquely characterized by profound changes in the endometrium, primarily driven by progesterone, resulting in a glandular transformation and the accumulation of:",
+        options: [
+            "Myometrial contractile proteins.",
+            "Perimetrial protective lipids.",
+            "Cervical mucus thinning factors.",
+            "Glycogen for embryonic sustenance."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that rising levels of progesterone and estrogen cause the functional layer to become a glandular secretory layer, and uterine glands enlarge, coil, and secrete nutritious glycogen to sustain an embryo until implantation."
+    },
+    {
+        question: "In the absence of embryonic implantation, the eventual demise of the corpus luteum is primarily orchestrated by the declining levels of which specific gonadotropin?",
+        options: [
+            "Luteinizing Hormone.",
+            "Follicle-Stimulating Hormone.",
+            "Gonadotropin-Releasing Hormone.",
+            "Human Chorionic Gonadotropin."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that if fertilization does not occur, the corpus luteum degenerates (due to declining LH levels)."
+    },
+    {
+        question: "The later stages of untreated syphilis are characterized by its potential to inflict widespread damage, demonstrating a systemic infection pattern that can affect numerous organ systems, including the:",
+        options: [
+            "Adrenal glands and parathyroid glands.",
+            "Heart and central nervous system.",
+            "Pancreas and gallbladder.",
+            "Thyroid gland and pituitary gland."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that syphilis is chronic and widespread, affecting reproductive organs, eyes, joints, central nervous system, heart, and skin."
+    },
+    {
+        question: "The groundbreaking therapeutic approach for HIV/AIDS, introduced in 1995 and commonly known by its initial comprehensive moniker, was referred to as the:",
+        options: [
+            "Immunostimulant protocol.",
+            "Viral load reduction regimen.",
+            "AIDS cocktail.",
+            "T-cell regeneration therapy."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that Antiretroviral therapy (ART) was initially known as 'AIDS cocktail' or highly active antiretroviral therapy (HAART), introduced in 1995."
+    },
+    {
+        question: "The anatomical placement of the testes within the scrotum confers a distinct evolutionary advantage primarily concerning the optimization of:",
+        options: [
+            "Hormonal regulatory feedback loops.",
+            "Spermatocyte genetic stability.",
+            "Vasculature and lymphatic drainage.",
+            "Thermoregulatory control for germ cell development."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that testes are located outside the abdomen in the scrotum, as the optimal temperature for sperm development is about 35°C, slightly less than core body temperature, thus providing thermoregulatory control."
+    },
+    {
+        question: "Following their formation within the seminiferous tubules, spermatozoa are initially transported out of the testes through a network of small ducts known as the:",
+        options: [
+            "Vasa efferentia.",
+            "Vas deferens.",
+            "Ejaculatory ducts.",
+            "Urethra."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that Vasa Efferentia are 10 to 20 small tubes that collect sperms from the testes and transfer them to the epididymis, making them the immediate post-seminiferous tubule destination."
+    },
+    {
+        question: "The male accessory gland responsible for secreting an alkaline fluid specifically tasked with neutralizing residual acidic conditions within the urethra, preceding ejaculation, is the:",
+        options: [
+            "Seminal vesicle.",
+            "Bulbourethral gland.",
+            "Prostate gland.",
+            "Ampulla of vas deferens."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that Cowper's Glands (Bulbourethral Glands) secrete an alkaline fluid that neutralizes the acidity of urine in the urethra."
+    },
+    {
+        question: "Prior to initiating meiosis I and subsequent reductional division, the male germ cell designated as a primary spermatocyte possesses a chromosome complement that is:",
+        options: [
+            "Haploid (n).",
+            "Monoploid (x).",
+            "Diploid (2n).",
+            "Polyploid (3n+)."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that spermatogonia divide mitotically, and Type B cells differentiate into primary spermatocytes, which then undergo meiosis I. Since mitosis maintains chromosome number, and meiosis I is the reductional division, the primary spermatocyte must be diploid (2n)."
+    },
+    {
+        question: "The critical function of the midpiece region of a spermatozoon is to house the cellular machinery essential for generating the vast majority of its:",
+        options: [
+            "Genetic information.",
+            "Acrosomal enzymes.",
+            "Structural support proteins.",
+            "Motile energy supply."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that the midpiece is packed with mitochondria for energy, which is directly responsible for powering sperm motility."
+    },
+    {
+        question: "The direct hormonal stimulus responsible for initiating and sustaining testosterone production by Leydig cells originates from the:",
+        options: [
+            "Anterior pituitary gland.",
+            "Hypothalamus.",
+            "Adrenal cortex.",
+            "Sertoli cells."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that LH (from anterior pituitary) stimulates Leydig cells to produce and release testosterone."
+    },
+    {
+        question: "The female gonads fulfill two primary physiological roles, specifically concerning the production of germ cells and the synthesis of essential:",
+        options: [
+            "Growth factors.",
+            "Steroid hormones.",
+            "Neurotransmitters.",
+            "Digestive enzymes."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that ovaries produce ova (eggs) and release hormones like estrogen and progesterone. Estrogen and progesterone are steroid hormones."
+    },
+    {
+        question: "The finite nature of a female's reproductive lifespan, culminating in menopause, is fundamentally dictated by the predetermined and non-replenishable endowment of:",
+        options: [
+            "Corpus luteum secretory capacity.",
+            "Uterine endometrial receptivity.",
+            "Ovarian primary oocytes.",
+            "Pituitary gonadotropin responsiveness."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that the female's total egg supply is determined at birth, and eggs are released from puberty to menopause. This finite supply of primary oocytes dictates the reproductive lifespan."
+    },
+    {
+        question: "The intricate and cyclical events of the human menstrual cycle are precisely regulated by the synergistic interplay of hormones originating from two primary endocrine sources:",
+        options: [
+            "Adrenal glands and pancreas.",
+            "Thyroid gland and hypothalamus.",
+            "Pineal gland and thymus.",
+            "Anterior pituitary and ovaries."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that the menstrual cycle is regulated by gonadotropins from the anterior pituitary and ovarian hormones."
+    },
+    {
+        question: "The beginning of the menstrual phase is physiologically marked by the lowest circulating concentrations of ovarian steroid hormones, which directly contributes to the breakdown of the:",
+        options: [
+            "Endometrial functional layer.",
+            "Ovarian follicle structure.",
+            "Myometrial contractile cells.",
+            "Cervical mucus barrier."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that during the menstrual phase (Days 1-5), the uterus sheds the functional layer of its endometrium, and ovarian hormone levels are at their lowest."
+    },
+    {
+        question: "During the preovulatory phase, a key alteration in the female reproductive tract that enhances the probability of fertilization is the estrogen-induced modification of cervical mucus, specifically resulting in its:",
+        options: [
+            "Increased viscosity.",
+            "Reduced consistency.",
+            "Elevated pH.",
+            "Accelerated production."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that during the proliferative phase, rising estrogen levels cause cervical mucus to thin, which is equivalent to reduced consistency."
+    },
+    {
+        question: "Common male symptoms of gonorrhea, such as urethritis and purulent discharge, indicate an acute inflammatory response primarily affecting the:",
+        options: [
+            "Renal parenchyma.",
+            "Testicular germinal epithelium.",
+            "Mucosal lining of the urethra.",
+            "Prostate glandular tissue."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that common male symptoms of gonorrhea are urethritis (inflammation of the urethra) and pus discharge, occurring at the infection site of mucosae of reproductive and urinary tracts."
+    },
+    {
+        question: "For the effective treatment of early-stage syphilis, the most consistently recommended and efficacious antibiotic therapy is based on the administration of:",
+        options: [
+            "Azithromycin.",
+            "Gemifloxacin.",
+            "Ceftriaxone.",
+            "Penicillin."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that syphilis is easily curable in early stages with antibiotics, primarily penicillin."
+    },
+    {
+        question: "The primary pathological mechanism by which HIV devastates the human immune system involves the direct and progressive depletion of specific immune cells critical for coordinating adaptive immune responses, namely the:",
+        options: [
+            "CD4+ T lymphocytes.",
+            "Natural killer cells.",
+            "B plasma cells.",
+            "Dendritic cells."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that HIV replicates inside T4 lymphocytes (helper cells), leading to their destruction. CD4+ T lymphocytes are synonymous with helper T cells or T4 lymphocytes."
+    },
+    {
+        question: "A key characteristic of human reproduction involves internal embryo protection. This strategy directly enables:",
+        options: [
+            "External environmental gamete fusion.",
+            "Sustained fetal development within the maternal body.",
+            "Reduced parental energy investment after birth.",
+            "Increased rate of genetic mutation in offspring."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that humans exhibit internal embryo protection. This means the embryo develops inside the mother's body, ensuring sustained fetal development."
+    },
+    {
+        question: "The specific cells responsible for the endocrine function of testosterone synthesis within the male gonad are anatomically localized to the interstitial spaces found between the:",
+        options: [
+            "Basal lamina and spermatogonia.",
+            "Epididymal convolutions.",
+            "Seminiferous tubules.",
+            "Vasa efferentia lumens."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that Leydig cells are situated between the seminiferous tubules."
+    },
+    {
+        question: "Beyond mere transport and temporary storage, the epididymis is a crucial site for the final maturation of spermatozoa, primarily through processes that enhance their:",
+        options: [
+            "Chromosomal segregation accuracy.",
+            "Acrosomal reaction triggering.",
+            "Genetic material compaction.",
+            "Functional swimming capabilities."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that functions of the epididymis include nourishing sperms and enabling them to swim, which directly relates to their functional swimming capabilities."
+    },
+    {
+        question: "Semen, the composite fluid ejaculated by males, is best described as a heterogeneous mixture engineered to provide a supportive environment for spermatozoa, characterized by its:",
+        options: [
+            "Nutrient content, protective agents, and transport medium.",
+            "High acidity, enzymatic inhibitors, and osmotic stability.",
+            "Singular cellular component, inert viscosity, and anaerobic conditions.",
+            "Lymphatic origin, immune modulators, and bacterial flora."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that semen is a white, sticky mixture of sperm and secretions from the accessory glands. It provides nutrients, protection, and acts as a transport medium."
+    },
+    {
+        question: "A definitive characteristic of a mature human spermatozoon is its nuclear content, which uniquely comprises:",
+        options: [
+            "Diploid chromosomes with redundant genetic material.",
+            "Haploid chromosomes representing paternal genetic contribution.",
+            "Polyploid chromosomes undergoing active replication.",
+            "Aneuploid chromosomes indicating genetic instability."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that the sperm is a small, haploid cell, and its head contains a nucleus with 23 chromosomes. These 23 chromosomes represent the paternal genetic contribution in a haploid state."
+    },
+    {
+        question: "The testicular hormone inhibin plays a critical role in male reproductive regulation by providing negative feedback primarily on the secretion of:",
+        options: [
+            "Testosterone from Leydig cells.",
+            "LH from the anterior pituitary.",
+            "FSH from the anterior pituitary.",
+            "GnRH from the hypothalamus, in addition to FSH."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that inhibin is produced by Sertoli cells. High sperm count increases inhibin release, which inhibits FSH and GnRH. So it inhibits both FSH and GnRH."
+    },
+    {
+        question: "Under normal physiological conditions, the process of ovulation in human females typically results in the release of a single oocyte from the ovary with a frequency of approximately:",
+        options: [
+            "Once per lifetime.",
+            "Once per year.",
+            "Once per week.",
+            "Once per month."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that ovulation is the process where a ripening follicle ejects its oocyte from the ovary, typically one per month."
+    },
+    {
+        question: "The crucial hormonal signal responsible for stimulating the initial growth and maturation of primordial ovarian follicles into more developed stages, such as Graafian follicles, is:",
+        options: [
+            "Follicle-Stimulating Hormone.",
+            "Luteinizing Hormone.",
+            "Progesterone.",
+            "Human Chorionic Gonadotropin."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that FSH stimulates primordial follicles to mature into Graafian follicles."
+    },
+    {
+        question: "The vigorous and rhythmic contractions essential for the expulsion of the fetus during parturition are primarily generated by the highly specialized muscular layer of the uterus known as the:",
+        options: [
+            "Perimetrium.",
+            "Myometrium.",
+            "Endometrium.",
+            "Cervix."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that the myometrium is the middle, thick muscular layer that contracts rhythmically during childbirth."
+    },
+    {
+        question: "During female gamete development, the secondary oocyte undergoes a significant arrest in its meiotic process, pausing precisely at the stage of:",
+        options: [
+            "Prophase I.",
+            "Anaphase I.",
+            "Metaphase II.",
+            "Telophase II."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that the secondary oocyte's second meiotic division proceeds to metaphase II but halts until fertilization by a sperm."
+    },
+    {
+        question: "The rebuilding and thickening of the uterine endometrium during the preovulatory phase is directly stimulated by the increasing systemic levels of:",
+        options: [
+            "Progesterone.",
+            "Luteinizing Hormone.",
+            "Follicle-Stimulating Hormone.",
+            "Estrogen."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that during the Proliferative/Preovulatory Phase, rising estrogen levels (from developing follicles) cause the basal layer of the endometrium to regenerate a new, thick functional layer."
+    },
+    {
+        question: "The biological phenomenon of menopause is characterized by the definitive and permanent cessation of:",
+        options: [
+            "Regular ovarian cyclicity.",
+            "Anterior pituitary gonadotropin secretion.",
+            "Secondary sexual characteristic expression.",
+            "Uterine muscular contractility."
+        ],
+        correctAnswer: 0,
+        reasoning: "it's mention in Textbook theory that menopause is the cessation of cyclic menstruation around 50 years of age, indicating the end of a female's normal reproductive life, which is a direct consequence of the ending of regular ovarian cyclicity."
+    },
+    {
+        question: "Despite their distinct pathologies, both gonorrhea and syphilis share a common characteristic in their causative agents, as both are classified as:",
+        options: [
+            "RNA viruses.",
+            "Bacterial pathogens.",
+            "Protozoan parasites.",
+            "Fungal infections."
+        ],
+        correctAnswer: 2,
+        reasoning: "it's mention in Textbook theory that Gonorrhea is caused by *Neisseria gonorrhoeae* bacterium, and Syphilis by *Treponema pallidum* (spirochaete bacterium). Both are bacterial pathogens."
+    },
+    {
+        question: "The Human Immunodeficiency Virus (HIV) is genetically defined by its unique nucleic acid composition, classifying it specifically as a virus containing:",
+        options: [
+            "Double-stranded DNA.",
+            "Single-stranded DNA.",
+            "Single-stranded RNA.",
+            "Double-stranded RNA."
+        ],
+        correctAnswer: 1,
+        reasoning: "it's mention in Textbook theory that HIV is an RNA virus, meaning it contains RNA as its genetic material. It is a retrovirus, typically single-stranded RNA."
+    },
+    {
+        question: "According to global data, the widespread implementation of Antiretroviral Therapy (ART) has had its most profound impact on the trajectory of the HIV epidemic by significantly reducing:",
+        options: [
+            "The prevalence of asymptomatic carriers.",
+            "The rate of mother-to-child transmission.",
+            "The emergence of drug-resistant viral strains.",
+            "HIV-related mortality rates."
+        ],
+        correctAnswer: 3,
+        reasoning: "it's mention in Textbook theory that between 2000 and 2019, new HIV infections fell by 39%, and HIV-related deaths fell by 51%, saving 15.3 million lives due to ART. This indicates a profound impact on mortality rates."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Biology ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-BIO-0012';
+let quizData = quizData_WCW_BIO_0012;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-BIO-0012', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-BIO-0012', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-BIO-0012', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_BIO_0012;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_BIO_0012;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_BIO_0012[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_BIO_0012.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
